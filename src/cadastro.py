@@ -1,35 +1,36 @@
+
 """Gerenciamento do cadastro de pessoas."""
 
 from pessoa import Pessoa
+from pessoa_dao import PessoaDAO
+
 
 class CadastroPessoas:
-    """Mantem e gerencia o conjunto de pessoas cadastradas. """
+    """Mantém e gerencia o conjunto de pessoas cadastradas."""
 
     def __init__(self):
-        self .__pessoas = []
+        self.__dao = PessoaDAO()
 
     def cadastrar(self, nome, idade, email):
         pessoa = Pessoa(nome, idade, email)
-        self.__pessoas.append(pessoa)
+        self.__dao.cadastrar(pessoa)
         return pessoa
 
     def buscarPorNome(self, nome):
-        for pessoa in self.__pessoas:
-            if pessoa.getNome( ) == nome:
-                return pessoa
-        return None
+        return self.__dao.buscar_por_nome(nome)
 
     def listar(self):
-        return self.__pessoas
+        return self.__dao.listar()
 
     def alterar(self, nome, novo_nome, nova_idade, novo_email):
-        pessoa = self.buscarPorNome(nome)
+        alterado = self.__dao.alterar(
+            nome,
+            novo_nome,
+            nova_idade,
+            novo_email
+        )
 
-        if pessoa is None:
+        if not alterado:
             return None
 
-        pessoa.setNome(novo_nome)
-        pessoa.setIdade(nova_idade)
-        pessoa.setEmail(novo_email)
-
-        return pessoa
+        return self.buscarPorNome(novo_nome)
