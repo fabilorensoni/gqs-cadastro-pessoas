@@ -1,33 +1,35 @@
-
 """Gerenciamento do cadastro de pessoas."""
 
 from pessoa import Pessoa
-from repositorio_pessoas_memoria import RepositorioPessoasMemoria
+from pessoa_dao import PessoaDAO
 
 
 class CadastroPessoas:
-    """Gerencia pessoas utilizando um repositorio."""
+    """Mantém e gerencia o conjunto de pessoas cadastradas."""
 
-    def __init__(self, repositorio=None):
-        if repositorio is None:
-            repositorio = RepositorioPessoasMemoria()
-        self.__repositorio = repositorio
+    def __init__(self):
+        self.__dao = PessoaDAO()
 
     def cadastrar(self, nome, idade, email):
         pessoa = Pessoa(nome, idade, email)
-        self.__repositorio.cadastrar(pessoa)
+        self.__dao.cadastrar(pessoa)
         return pessoa
 
     def buscarPorNome(self, nome):
-        return self.__repositorio.buscar(nome)
+        return self.__dao.buscar_por_nome(nome)
 
     def listar(self):
-        return self.__repositorio.listar()
+        return self.__dao.listar()
 
     def alterar(self, nome, novo_nome, nova_idade, novo_email):
-        nova_pessoa = Pessoa(novo_nome, nova_idade, novo_email)
+        alterado = self.__dao.alterar(
+            nome,
+            novo_nome,
+            nova_idade,
+            novo_email
+        )
 
-        if self.__repositorio.alterar(nome, nova_pessoa):
-            return nova_pessoa
+        if not alterado:
+            return None
 
-        return None
+        return self.buscarPorNome(novo_nome)

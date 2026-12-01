@@ -1,28 +1,42 @@
+
 """Testes das operações de cadastro."""
 
 from cadastro import CadastroPessoas
 
+
 def test_cadastrar_pessoa():
-    """Confere armazenamento e quantidade."""
+    """Confere o cadastro de uma pessoa."""
+
     cadastro = CadastroPessoas()
-    cadastro.cadastrar("Ana", 20, "ana@example.com")
 
-    pessoas = cadastro.listar()
+    cadastro.cadastrar(
+        "Pessoa Teste Cadastro",
+        20,
+        "cadastro@example.com"
+    )
 
-    assert len(pessoas) == 1
-    assert pessoas[0].getNome() == "Ana"
-    assert pessoas[0].getIdade() == 20
-    assert pessoas[0].getEmail() == "ana@example.com"
+    pessoa = cadastro.buscarPorNome("Pessoa Teste Cadastro")
+
+    assert pessoa is not None
+    assert pessoa.getNome() == "Pessoa Teste Cadastro"
+    assert pessoa.getIdade() == 20
+    assert pessoa.getEmail() == "cadastro@example.com"
 
 
 def test_buscar_por_nome():
-    """Encontra uma pessoa já cadastrada."""
-    cadastro = CadastroPessoas()
-    cadastro.cadastrar("Ana", 20, "ana@example.com")
+    """Encontra uma pessoa cadastrada."""
 
-    encontrada = cadastro.buscarPorNome("Ana")
+    cadastro = CadastroPessoas()
+
+    cadastro.cadastrar(
+        "Pessoa Teste Busca",
+        22,
+        "busca@example.com"
+    )
+
+    encontrada = cadastro.buscarPorNome("Pessoa Teste Busca")
 
     assert encontrada is not None
-    assert encontrada.getNome() == "Ana"
-    assert encontrada.getIdade() == 20
-    assert encontrada.getEmail() == "ana@example.com"
+    assert encontrada.getNome() == "Pessoa Teste Busca"
+    assert encontrada.getIdade() == 22
+    assert encontrada.getEmail() == "busca@example.com"
